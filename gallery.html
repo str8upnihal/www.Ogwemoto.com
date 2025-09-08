@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gallery — Nihal Ogwe</title>
+  <meta name="description" content="Curated Kawasaki Ninja images and video links — brief notes included." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07101a;
+      --card:rgba(255,255,255,.02);
+      --text:#e7f0f7;
+      --muted:#9aa6b6;
+      --primary:#00e5a8;
+      --accent:#7c3aed;
+      --border:rgba(255,255,255,.06);
+      --container:1150px;
+      --radius:12px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(124,58,237,.05), transparent 45%),
+        radial-gradient(700px 500px at 90% 10%, rgba(0,229,168,.03), transparent 45%),
+        var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+    }
+
+    /* persistent taskbar */
+    .site-header{
+      position:sticky; top:0; z-index:60;
+      backdrop-filter: blur(8px) saturate(140%);
+      background: linear-gradient(180deg, rgba(8,12,18,.92), rgba(8,12,18,.7));
+      border-bottom: 1px solid var(--border);
+    }
+    .nav{
+      display:flex; align-items:center; justify-content:space-between;
+      width:min(var(--container),94%); margin-inline:auto; padding:12px 0;
+    }
+    .brand{font-weight:800; color:var(--text); text-decoration:none}
+    .brand span{color:var(--primary)}
+    .menu{display:flex; gap:10px; align-items:center; list-style:none; margin:0; padding:0}
+    .menu a{
+      display:inline-block; padding:.5rem .8rem; border-radius:10px;
+      color:var(--text); text-decoration:none; font-weight:700;
+    }
+    .menu a.active{ background: linear-gradient(90deg, rgba(0,229,168,.07), rgba(124,58,237,.05)); }
+    .btn{ border-radius:10px; padding:.55rem .9rem; background:var(--card); border:1px solid var(--border); color:var(--text); font-weight:800 }
+
+    /* page */
+    .container{ width:min(var(--container),94%); margin-inline:auto; padding:44px 0 }
+    h1{ font-size:clamp(1.6rem, 2.4vw + .8rem, 2.4rem); margin:0 0 12px; text-align:center }
+    p.subtitle{ text-align:center; color:var(--muted); margin:0 0 28px }
+
+    /* grid */
+    .grid{ display:grid; grid-template-columns:repeat(12, 1fr); gap:16px }
+    .tile{
+      background:var(--card); border:1px solid var(--border); border-radius:12px;
+      overflow:hidden; display:flex; flex-direction:column; align-items:stretch;
+    }
+    .span-8{ grid-column: span 8; }
+    .span-6{ grid-column: span 6; }
+    .span-4{ grid-column: span 4; }
+    .span-12{ grid-column: span 12; }
+
+    .tile img.media{
+      width:100%; height:220px; object-fit:cover; display:block;
+    }
+
+    .caption{
+      padding:10px 12px; color:var(--muted); font-size:.95rem; line-height:1.4;
+    }
+
+    /* video-link card specifics */
+    .video-link {
+      display:flex; flex-direction:column; gap:8px; padding:12px;
+      align-items:stretch;
+    }
+    .video-thumb {
+      width:100%; height:180px; border-radius:8px; overflow:hidden; background:#000;
+    }
+    .video-thumb img{ width:100%; height:100%; object-fit:cover; display:block }
+    .watch-btn{
+      display:inline-block; text-decoration:none; padding:.5rem .8rem; border-radius:10px;
+      background:linear-gradient(135deg,var(--primary),var(--accent)); color:#061118; font-weight:800;
+      text-align:center;
+    }
+
+    .tile:hover{ transform:translateY(-4px); transition:.25s ease; box-shadow:0 12px 30px rgba(0,0,0,.35) }
+
+    @media (max-width:980px){
+      .grid{ grid-template-columns:repeat(6,1fr) }
+      .span-12, .span-8, .span-6 { grid-column: span 6; }
+      .span-4 { grid-column: span 3; }
+    }
+    @media (max-width:640px){
+      .menu{ display:none }
+      .grid{ grid-template-columns:repeat(2,1fr) }
+      .span-12, .span-8, .span-6, .span-4 { grid-column: span 2; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a class="brand" href="index.html">Nihal<span>Ogwe</span></a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a class="active" href="gallery.html">Gallery</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="btn" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <h1>Gallery</h1>
+    <p class="subtitle">Curated Kawasaki Ninja images — plus reliable links to the videos (opens in YouTube).</p>
+
+    <section class="grid" aria-label="Kawasaki gallery">
+
+      <!-- Image tiles (unchanged) -->
+      <article class="tile span-8">
+        <img class="media" src="https://commons.wikimedia.org/wiki/Special:FilePath/Clarkinternationalspeedway-californiasuperbikeschool-trackday-2025-kawasaki-ninja-1000-7597.jpg" alt="Kawasaki Ninja 1000 on track">
+        <div class="caption">On-track posture and stance — trackday capture.</div>
+      </article>
+
+      <article class="tile span-4">
+        <img class="media" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000_ABS_right-front_2011_Tokyo_Motor_Show.jpg" alt="Front detail">
+        <div class="caption">Show detail — fairing and front lighting.</div>
+      </article>
+
+      <article class="tile span-6">
+        <img class="media" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_ninja1000%282012%29.JPG" alt="Ninja 2012">
+        <div class="caption">2012 model — early ergonomics & chassis lines.</div>
+      </article>
+
+      <article class="tile span-6">
+        <img class="media" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Z_1000_SX_(1).jpg" alt="Z1000 SX">
+        <div class="caption">Z1000 SX — sibling comparison for touring setup.</div>
+      </article>
+
+      <article class="tile span-4">
+        <img class="media" src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_KZ1000S.jpg" alt="KZ1000 heritage">
+        <div class="caption">Heritage — Kawasaki KZ1000 classic cues.</div>
+      </article>
+
+      <!-- VIDEO LINKS (replacing inline embeds) -->
+      <!-- Each card shows a thumbnail + caption + Watch button linking to YouTube -->
+      <article class="tile span-6">
+        <div class="video-link">
+          <div class="video-thumb">
+            <a href="https://www.youtube.com/watch?v=xhSu4F4j72g" target="_blank" rel="noopener">
+              <img src="https://img.youtube.com/vi/xhSu4F4j72g/hqdefault.jpg" alt="Official Ninja 1000SX Intro thumbnail">
+            </a>
+          </div>
+          <div class="caption">Official: Ninja 1000SX — press/launch overview. <br><a class="watch-btn" href="https://www.youtube.com/watch?v=xhSu4F4j72g" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+      </article>
+
+      <article class="tile span-6">
+        <div class="video-link">
+          <div class="video-thumb">
+            <a href="https://www.youtube.com/watch?v=QAdT2Smp2Gc" target="_blank" rel="noopener">
+              <img src="https://img.youtube.com/vi/QAdT2Smp2Gc/hqdefault.jpg" alt="2024 Ride & Review thumbnail">
+            </a>
+          </div>
+          <div class="caption">2024 Ride & Review — road impressions and ergonomics. <br><a class="watch-btn" href="https://www.youtube.com/watch?v=QAdT2Smp2Gc" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+      </article>
+
+      <article class="tile span-6">
+        <div class="video-link">
+          <div class="video-thumb">
+            <a href="https://www.youtube.com/watch?v=41ZENbRNyDU" target="_blank" rel="noopener">
+              <img src="https://img.youtube.com/vi/41ZENbRNyDU/hqdefault.jpg" alt="POV First Ride thumbnail">
+            </a>
+          </div>
+          <div class="caption">POV First Ride — rider perspective, exhaust & commentary. <br><a class="watch-btn" href="https://www.youtube.com/watch?v=41ZENbRNyDU" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+      </article>
+
+      <article class="tile span-6">
+        <div class="video-link">
+          <div class="video-thumb">
+            <a href="https://www.youtube.com/watch?v=WeBsjl-IlTs" target="_blank" rel="noopener">
+              <img src="https://img.youtube.com/vi/WeBsjl-IlTs/hqdefault.jpg" alt="Kawasaki Demo Tour thumbnail">
+            </a>
+          </div>
+          <div class="caption">Kawasaki demo tour — demo ride footage and impressions. <br><a class="watch-btn" href="https://www.youtube.com/watch?v=WeBsjl-IlTs" target="_blank" rel="noopener">Watch on YouTube</a></div>
+        </div>
+      </article>
+
+    </section>
+  </main>
+</body>
+</html>
+s

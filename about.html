@@ -1,0 +1,170 @@
+<!-- about.html (Updated — Integrated CSS + HTML with persistent taskbar + 5x5 table) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Nihal Ogwe</title>
+  <meta name="description" content="About page for the Kawasaki S1000 / Ninja showcase — mission, approach, curator background. Includes a 5x5 reference table with Kawasaki images." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07101a;
+      --card:rgba(255,255,255,.02);
+      --text:#e7f0f7;
+      --muted:#9aa6b6;
+      --primary:#00e5a8;
+      --accent:#7c3aed;
+      --border:rgba(255,255,255,.04);
+      --radius:12px;
+      --container:1150px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(124,58,237,.06), transparent 40%),
+        radial-gradient(700px 500px at 90% 10%, rgba(0,229,168,.04), transparent 40%),
+        var(--bg);
+      color:var(--text); -webkit-font-smoothing:antialiased;
+    }
+
+    /* persistent taskbar */
+    .site-header{position:sticky;top:0;z-index:60;backdrop-filter: blur(8px) saturate(140%); background:linear-gradient(180deg, rgba(8,12,18,.92), rgba(8,12,18,.7)); border-bottom:1px solid var(--border)}
+    .nav{display:flex; align-items:center; justify-content:space-between; width:min(var(--container),94%); margin-inline:auto; padding:12px 0}
+    .brand{font-weight:800; color:var(--text); text-decoration:none}
+    .brand span{color:var(--primary)}
+    .menu{display:flex; gap:10px; align-items:center; list-style:none; margin:0; padding:0}
+    .menu a{display:inline-block; padding:.5rem .8rem; border-radius:10px; color:var(--text); text-decoration:none; font-weight:700}
+    .menu a.active{background:linear-gradient(90deg, rgba(0,229,168,.07), rgba(124,58,237,.05));}
+    .btn{border-radius:10px; padding:.55rem .9rem; background:var(--card); border:1px solid var(--border); color:var(--text); font-weight:800}
+
+    .container{width:min(var(--container),94%); margin-inline:auto; padding:36px 0}
+
+    /* about layout */
+    .about-card{background:linear-gradient(180deg, rgba(255,255,255,.01), rgba(255,255,255,.005)); border:1px solid var(--border); border-radius:12px; padding:22px}
+    .brand-line{display:flex;align-items:center;gap:12px}
+    .mark{width:54px;height:54px;border-radius:12px;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-weight:900;color:#061018}
+    h1{margin:0;font-size:clamp(1.4rem,2.6vw + 0.7rem,2rem)}
+    .subtitle{color:var(--muted);margin-top:6px}
+    .lead{color:var(--muted);line-height:1.6;margin-top:12px}
+
+    /* table styling */
+    .table-wrap{margin-top:20px;overflow:auto}
+    table.k-table{width:100%;border-collapse:collapse;background:linear-gradient(180deg, rgba(255,255,255,.01), rgba(255,255,255,.005));border:1px solid var(--border);border-radius:10px;overflow:hidden}
+    table.k-table thead{background:linear-gradient(90deg, rgba(0,229,168,.03), rgba(124,58,237,.02))}
+    table.k-table th, table.k-table td{padding:12px 10px;text-align:left;border-bottom:1px solid rgba(255,255,255,.02);color:var(--muted)}
+    table.k-table th{color:var(--text);font-weight:800}
+    table.k-table tbody tr:hover{background:rgba(255,255,255,.01)}
+
+    .thumb{width:120px;height:70px;overflow:hidden;border-radius:8px;border:1px solid var(--border)}
+    .thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+    /* small notes */
+    .note{color:var(--muted);margin-top:10px;font-size:.95rem}
+
+    @media (max-width:900px){.thumb{width:100px;height:66px}.container{padding:20px}}
+    @media (max-width:640px){.menu{display:none}.k-table th, .k-table td{padding:10px}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="brand">Nihal<span>Ogwe</span></a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a class="active" href="about.html">About</a></li>
+        <li><a href="contact.html" class="btn">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <article class="about-card" aria-labelledby="aboutTitle">
+      <div class="brand-line">
+        <div class="mark">NO</div>
+        <div>
+          <h1 id="aboutTitle">About — Nihal Ogwe</h1>
+          <div class="subtitle">Curator of performance media and practical motorcycle guides focused on Kawasaki Ninja / S1000 families.</div>
+        </div>
+      </div>
+
+      <p class="lead">This About page explains the project's vision and approach. Below is a compact reference table (5x5) showing five Kawasaki models / images with short notes — useful for presentations and quick comparisons.</p>
+
+      <div class="table-wrap">
+        <table class="k-table" aria-label="Kawasaki quick reference table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Model</th>
+              <th>Year</th>
+              <th>Category</th>
+              <th>Notes</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>
+                <div class="thumb"><a href="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000SX_2020_SlantView.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000SX_2020_SlantView.jpg" alt="Kawasaki Ninja 1000SX slant view"></a></div>
+              </td>
+              <td><strong>Kawasaki Ninja 1000SX</strong></td>
+              <td>2020</td>
+              <td>Sport-Touring</td>
+              <td>Press slant view — ergonomic focus and fairing integration.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="thumb"><a href="https://commons.wikimedia.org/wiki/Special:FilePath/Clarkinternationalspeedway-californiasuperbikeschool-trackday-2025-kawasaki-ninja-1000-7597.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clarkinternationalspeedway-californiasuperbikeschool-trackday-2025-kawasaki-ninja-1000-7597.jpg" alt="Kawasaki Ninja 1000 on track"></a></div>
+              </td>
+              <td><strong>Ninja 1000 (Track)</strong></td>
+              <td>2025</td>
+              <td>Track / Sport</td>
+              <td>On-track posture and lean; useful for studying corner geometry.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="thumb"><a href="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000_ABS_right-front_2011_Tokyo_Motor_Show.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000_ABS_right-front_2011_Tokyo_Motor_Show.jpg" alt="Kawasaki Ninja 1000 Tokyo Motor Show"></a></div>
+              </td>
+              <td><strong>Ninja 1000 (Show)</strong></td>
+              <td>2011</td>
+              <td>Exhibit / Detail</td>
+              <td>Show floor photo highlighting front fairing and lighting design.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="thumb"><a href="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_ninja1000%282012%29.JPG" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_ninja1000%282012%29.JPG" alt="Kawasaki Ninja 1000 2012"></a></div>
+              </td>
+              <td><strong>Ninja 1000 (2012)</strong></td>
+              <td>2012</td>
+              <td>Sport / Street</td>
+              <td>Earlier model showing original ergonomics and chassis lines.</td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="thumb"><a href="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Z_1000_SX_(1).jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Z_1000_SX_(1).jpg" alt="Kawasaki Z1000 SX"></a></div>
+              </td>
+              <td><strong>Kawasaki Z1000 SX</strong></td>
+              <td>—</td>
+              <td>Sport-Touring / Naked</td>
+              <td>Related family model; useful for comparing ergonomics and luggage options.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p class="note">All images link to their Wikimedia Commons file pages (open in new tab) where you can view licensing, download different sizes, or replace images if needed.</p>
+
+    </article>
+  </main>
+</body>
+</html>

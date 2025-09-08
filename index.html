@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home — Nihal Ogwe</title>
+  <meta name="description" content="Kawasaki Ninja 1000 / 1000SX showcase — images, videos, and highlights." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07101a;
+      --card:rgba(255,255,255,.02);
+      --text:#e7f0f7;
+      --muted:#9aa6b6;
+      --primary:#00e5a8;
+      --accent:#7c3aed;
+      --border:rgba(255,255,255,.06);
+      --radius:12px;
+      --container:1150px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+      background:
+        radial-gradient(900px 600px at 10% 10%, rgba(124,58,237,.05), transparent 45%),
+        radial-gradient(700px 500px at 90% 10%, rgba(0,229,168,.03), transparent 45%),
+        var(--bg);
+      color:var(--text); -webkit-font-smoothing:antialiased;
+    }
+
+    /* header (persistent taskbar) */
+    .site-header{position:sticky;top:0;z-index:60;backdrop-filter: blur(8px) saturate(140%); background:linear-gradient(180deg, rgba(8,12,18,.92), rgba(8,12,18,.7)); border-bottom:1px solid var(--border)}
+    .nav{width:min(var(--container),94%);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    .brand{font-weight:800;color:var(--text);text-decoration:none}
+    .brand span{color:var(--primary)}
+    .menu{display:flex;gap:10px;align-items:center;list-style:none;margin:0;padding:0}
+    .menu a{padding:.5rem .8rem;border-radius:10px;color:var(--text);text-decoration:none;font-weight:700}
+    .menu a.active{background:linear-gradient(90deg, rgba(0,229,168,.07), rgba(124,58,237,.05));}
+    .btn{border-radius:10px;padding:.55rem .9rem;background:var(--card);border:1px solid var(--border);color:var(--text);font-weight:800}
+
+    /* page */
+    .container{width:min(var(--container),94%);margin-inline:auto;padding:34px 0}
+    .hero{display:grid;gap:10px;padding:18px 16px;border-radius:16px;background:linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.01));border:1px solid var(--border)}
+    .hero h1{margin:0;font-size:clamp(1.6rem, 2.6vw + .6rem, 2.4rem)}
+    .hero p{margin:6px 0 0;color:var(--muted)}
+
+    /* sections */
+    .section{margin-top:28px}
+    .section h2{margin:0 0 10px;font-size:clamp(1.2rem,2vw + .5rem,1.6rem)}
+    .section p.lead{margin:6px 0 18px;color:var(--muted)}
+
+    /* image grid (5 images) */
+    .gallery-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(240px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      overflow:hidden;
+      transition:.25s ease;
+    }
+    .card:hover{transform:translateY(-4px); box-shadow:0 12px 30px rgba(0,0,0,.35)}
+    .card img{display:block;width:100%;height:180px;object-fit:cover}
+    .card .cap{padding:10px;color:var(--muted);font-size:.96rem}
+
+    /* video grid (3 videos) */
+    .video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+    .video{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:12px;
+      padding:12px;
+    }
+    .frame{position:relative;width:100%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+    .frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+    .video h3{margin:10px 0 6px}
+    .video p{margin:0;color:var(--muted)}
+    .yt-link{display:inline-block;margin-top:10px;font-weight:700;text-decoration:none;color:var(--text);padding:.45rem .7rem;border-radius:10px;background:linear-gradient(135deg,var(--primary),var(--accent));color:#061118}
+
+    /* footer */
+    footer{margin-top:34px;color:var(--muted);text-align:center;font-size:.95rem}
+
+    /* responsive tweaks */
+    @media (max-width:640px){ .menu{display:none} .card img{height:160px} }
+  </style>
+</head>
+<body>
+  <!-- persistent taskbar -->
+  <header class="site-header">
+    <nav class="nav">
+      <a href="index.html" class="brand">Nihal<span>Ogwe</span></a>
+      <ul class="menu">
+        <li><a class="active" href="index.html">Home</a></li>
+        <li><a href="news.html">News</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a class="btn" href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- hero -->
+    <section class="hero">
+      <h1>Kawasaki Ninja 1000 / 1000SX — Precision Meets Power</h1>
+      <p>Clean styling, sport-touring comfort, and real-world performance. Browse highlights below.</p>
+    </section>
+
+    <!-- images (5) -->
+    <section class="section">
+      <h2>Image Highlights</h2>
+      <p class="lead">Five Kawasaki shots — design details, track posture, and road stance.</p>
+
+      <div class="gallery-grid">
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000SX_2020_SlantView.jpg" alt="Kawasaki Ninja 1000SX 2020 slant view">
+          <div class="cap">Ninja 1000SX — 2020 slant view (press angle).</div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Clarkinternationalspeedway-californiasuperbikeschool-trackday-2025-kawasaki-ninja-1000-7597.jpg" alt="Kawasaki Ninja 1000 on track at speedway">
+          <div class="cap">Track posture and lean — studying lines and weight transfer.</div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Ninja_1000_ABS_right-front_2011_Tokyo_Motor_Show.jpg" alt="Kawasaki Ninja 1000 ABS front right at Tokyo Motor Show">
+          <div class="cap">Tokyo Motor Show — front fairing and lighting detail.</div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_ninja1000%282012%29.JPG" alt="Kawasaki Ninja 1000 2012 street shot">
+          <div class="cap">2012 Ninja 1000 — early ergonomics and chassis lines.</div>
+        </article>
+
+        <article class="card">
+          <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kawasaki_Z_1000_SX_(1).jpg" alt="Kawasaki Z1000 SX parked">
+          <div class="cap">Z1000 SX — sibling comparison for luggage and ergonomics.</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- videos (3) -->
+    <section class="section">
+      <h2>Featured Videos</h2>
+      <p class="lead">Official intro, technical highlights, and a current ride & review.</p>
+
+      <div class="video-grid">
+        <article class="video">
+          <div class="frame">
+            <iframe src="https://www.youtube.com/embed/xhSu4F4j72g" title="Kawasaki Ninja 1000SX — Official Intro" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>Official: Ninja 1000SX Intro</h3>
+          <p>Launch overview — design, ergonomics, and electronics.</p>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=xhSu4F4j72g" target="_blank" rel="noopener">Open on YouTube</a>
+        </article>
+
+        <article class="video">
+          <div class="frame">
+            <iframe src="https://www.youtube.com/embed/2JWqjH-HhVc" title="Ninja 1000SX Technical Features" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>Technical Features</h3>
+          <p>Electronics suite, rider aids, and component overview.</p>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=2JWqjH-HhVc" target="_blank" rel="noopener">Open on YouTube</a>
+        </article>
+
+        <article class="video">
+          <div class="frame">
+            <iframe src="https://www.youtube.com/embed/QAdT2Smp2Gc" title="2024 Ride & Review — Ninja 1000SX" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+          <h3>2024 Ride & Review</h3>
+          <p>Road test: comfort, power delivery, and real-world behavior.</p>
+          <a class="yt-link" href="https://www.youtube.com/watch?v=QAdT2Smp2Gc" target="_blank" rel="noopener">Open on YouTube</a>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Nihal Ogwe — Kawasaki media showcase.
+    </footer>
+  </main>
+</body>
+</html>

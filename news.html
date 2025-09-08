@@ -1,0 +1,250 @@
+<!-- news.html (Integrated CSS + HTML) -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nihal Ogwe — News</title>
+  <meta name="description" content="News, reviews, tips and media about the Kawasaki S1000 — track reports, tech explainers, and video roundups." />
+
+  <!-- Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#07101a; --text:#e7f0f7; --muted:#9aa6b6; --primary:#00e5a8; --accent:#7c3aed; --card-border:rgba(255,255,255,.04);
+      --glass:rgba(255,255,255,.02); --radius:12px; --shadow:0 16px 40px rgba(2,6,23,.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, Arial; background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased}
+    .container{width:min(1150px,94%); margin-inline:auto}
+
+    /* Header */
+    .site-header{position:sticky; top:0; z-index:60; backdrop-filter:blur(8px); background:linear-gradient(180deg, rgba(6,10,14,.9), rgba(6,10,14,.72)); border-bottom:1px solid var(--card-border)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:12px 0}
+    .brand{font-weight:800; font-size:1.05rem; color:var(--text); text-decoration:none}
+    .brand span{color:var(--primary)}
+    .menu{display:flex; gap:10px; align-items:center; list-style:none; margin:0; padding:0}
+    .menu a{padding:.5rem .8rem; border-radius:10px; text-decoration:none; color:var(--text); font-weight:700}
+    .menu a.active{background:linear-gradient(90deg, rgba(0,229,168,.07), rgba(124,58,237,.05));}
+    .btn{border-radius:10px; padding:.55rem .95rem; background:var(--glass); border:1px solid var(--card-border); color:var(--text); font-weight:800}
+    .btn.primary{background:linear-gradient(135deg,var(--primary),var(--accent)); color:#061118; border:none}
+
+    /* Page header */
+    .page-hero{padding:40px 0 24px}
+    .page-hero h1{margin:0; font-size:clamp(1.6rem, 2.8vw + 1rem, 2.6rem)}
+    .page-hero p{color:var(--muted); margin:6px 0 0}
+
+    /* Layout */
+    .layout{display:grid; grid-template-columns: 2fr 1fr; gap:22px; align-items:start}
+
+    /* News list */
+    .news-list{display:grid; gap:18px}
+    .news-item{background:linear-gradient(180deg, rgba(255,255,255,.01), rgba(255,255,255,.005)); border:1px solid var(--card-border); padding:16px; border-radius:12px; box-shadow:var(--shadow)}
+    .news-item h3{margin:0 0 6px}
+    .meta{color:var(--muted); font-size:.95rem; margin-bottom:8px}
+    .excerpt{color:var(--muted); margin:8px 0}
+    .read-more{color:var(--primary); font-weight:800; text-decoration:none}
+
+    /* Video roundup */
+    .videos-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px}
+    .video-card{background:rgba(255,255,255,.01); border:1px solid var(--card-border); border-radius:10px; overflow:hidden}
+    .video-embed{position:relative; width:100%; aspect-ratio:16/9}
+    .video-embed iframe{position:absolute; inset:0; width:100%; height:100%; border:0}
+    .video-caption{padding:10px}
+
+    /* Sidebar */
+    .sidebar .card{border-radius:12px; padding:14px; border:1px solid var(--card-border); background:rgba(255,255,255,.01)}
+    .gallery-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin-top:8px}
+    .gallery-grid img{width:100%; height:110px; object-fit:cover; border-radius:8px; border:1px solid var(--card-border); cursor:zoom-in}
+
+    /* Feature deep dives */
+    .feature{background:linear-gradient(180deg, rgba(255,255,255,.01), rgba(255,255,255,.005)); border:1px solid var(--card-border); padding:16px; border-radius:12px}
+
+    /* Footer */
+    .site-footer{padding:18px 0; border-top:1px solid var(--card-border); margin-top:32px}
+    .footer-inner{display:flex; align-items:center; justify-content:space-between}
+
+    /* Responsive */
+    @media (max-width:980px){.layout{grid-template-columns:1fr}.videos-grid{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(3,1fr)}.gallery-grid img{height:70px}}
+
+    @media (max-width:640px){.menu{display:none}.page-hero{padding:16px 0}.gallery-grid img{height:60px}.video-embed{aspect-ratio:16/9}}
+
+    /* small interactions */
+    a{transition:opacity .12s ease, transform .12s ease}
+    .news-item:hover{transform:translateY(-4px)}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="brand">Nihal<span>Ogwe</span></a>
+      <ul class="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a class="active" href="news.html">News</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="videos.html">Videos</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="btn">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="page-hero">
+      <h1>News — S1000 &amp; the Scene</h1>
+      <p class="muted">Track reports, tech explainers, quick how-tos, and curated media — updated regularly.</p>
+    </section>
+
+    <div class="layout">
+      <!-- Main column -->
+      <div>
+        <!-- Latest headlines -->
+        <section class="news-list">
+
+          <article class="news-item">
+            <div class="meta">Sep 03, 2025 · Track Tips</div>
+            <h3>Track Day Setup: Quick Checklist</h3>
+            <p class="excerpt">A concise pre-track checklist for the S1000 — tires, pressures, fluid levels, fastener check, and a simple suspension baseline to get you safe and fast from the first lap.</p>
+            <p><a class="read-more" href="#">Read full checklist →</a></p>
+          </article>
+
+          <article class="news-item">
+            <div class="meta">Aug 28, 2025 · Tech</div>
+            <h3>Brake Upgrades: Which Pads for Road vs Track</h3>
+            <p class="excerpt">We compare street-friendly sintered pads versus high-friction track compounds — what you gain and what you trade off.</p>
+            <p><a class="read-more" href="#">Full comparison →</a></p>
+          </article>
+
+          <article class="news-item">
+            <div class="meta">Aug 12, 2025 · Community</div>
+            <h3>Local Meet: Nairobi Riders Club — Track Day Recap</h3>
+            <p class="excerpt">Highlights from a recent meet: setup changes, lap times, and rider feedback — plus a small gallery of the day's best shots.</p>
+            <p><a class="read-more" href="#">See photos & notes →</a></p>
+          </article>
+
+          <article class="news-item">
+            <div class="meta">Jul 30, 2025 · How-To</div>
+            <h3>Tire Pressure for Mixed Road/Track Use</h3>
+            <p class="excerpt">A short guide showing baseline pressures for warm track sessions and how to adjust for road comfort without losing performance.</p>
+            <p><a class="read-more" href="#">Tire guide →</a></p>
+          </article>
+
+          <article class="news-item">
+            <div class="meta">Jul 09, 2025 · Feature</div>
+            <h3>Electronics Explained: Cornering ABS & Traction Control</h3>
+            <p class="excerpt">An explainer on how cornering ABS and modern traction control work together to keep high-performance bikes controllable and safer at the limit.</p>
+            <p><a class="read-more" href="#">Explainer →</a></p>
+          </article>
+
+        </section>
+
+        <!-- Feature deep-dive -->
+        <section style="margin-top:18px" class="feature">
+          <h3>Deep Dive — Suspension basics for the S1000</h3>
+          <p class="muted">A clean, practical walkthrough on preload, compression and rebound basics — how to read what the bike tells you and make the first two meaningful adjustments.</p>
+          <ol style="color:var(--muted)">
+            <li>Start with manufacturer sag settings as written in the manual.</li>
+            <li>Use a trusted gauge and record pressures and damping before and after changes.</li>
+            <li>One change at a time: small increments, evaluate, repeat.</li>
+          </ol>
+          <p><a class="read-more" href="#">Full deep dive →</a></p>
+        </section>
+
+        <!-- Video roundup (5 videos) -->
+        <section style="margin-top:22px">
+          <header style="display:flex; align-items:center; justify-content:space-between"><h3>Video Roundup</h3><p class="muted">Handpicked: track footage, reviews, and tech explainers.</p></header>
+
+          <div class="videos-grid" style="margin-top:12px">
+            <div class="video-card">
+              <div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/2WJzfFFnJX0?si=0rqTXi0MGcht-Yq_" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <div class="video-caption"><strong>Track Sprint — POV</strong><div class="muted">A tight POV lap showing lean angles and lines.</div></div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/32RYcbGPwS0?si=9mbhKIdsmy3tbK30" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <div class="video-caption"><strong>Road Review</strong><div class="muted">A practical street ride and impressions of ergonomics.</div></div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/FxionnoJk7M?si=FJwlP7WD68j1J255" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <div class="video-caption"><strong>POV Canyon Ride</strong><div class="muted">High-speed cornering with rider commentary.</div></div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/XfpbOC7rIGM?si=WJYuV24jiisExTue" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <div class="video-caption"><strong>Electronics Explainer</strong><div class="muted">How traction control adjusts engine output.</div></div>
+            </div>
+
+            <div class="video-card">
+              <div class="video-embed"><iframe width="560" height="315" src="https://www.youtube.com/embed/i92TqZUMUmc?si=CWO-N1J5ThJwYKsm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+              <div class="video-caption"><strong>Tour & Comfort Tips</strong><div class="muted">Long-distance setup ideas and rider comfort notes.</div></div>
+            </div>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="card">
+          <h4>Top images from recent coverage</h4>
+          <div class="gallery-grid" style="margin-top:10px">
+            <img src="Images/2.jpg" alt="Image 1">
+            <img src="Images/3.jpg" alt="Image 2">
+            <img src="Images/4.jpg" alt="Image 3">
+            <img src="Images/5.jpg" alt="Image 4">
+            <img src="Images/6.jpg" alt="Image 5">
+          </div>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <h4>Quick links</h4>
+          <ul style="margin:8px 0 0; padding-left:18px; color:var(--muted)">
+            <li><a href="#" style="color:var(--primary); font-weight:700">Track checklist</a></li>
+            <li><a href="#" style="color:var(--primary); font-weight:700">Brake guide</a></li>
+            <li><a href="#" style="color:var(--primary); font-weight:700">Suspension deep dive</a></li>
+          </ul>
+        </div>
+
+        <div style="height:16px"></div>
+
+        <div class="card">
+          <h4>Subscribe</h4>
+          <p class="muted">Short updates on tech, events, and how-tos — twice a month.</p>
+          <form onsubmit="event.preventDefault(); alert('Subscribed to news (demo).');" style="margin-top:8px; display:flex; gap:8px;">
+            <input type="email" required placeholder="Email" style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--card-border); background:transparent; color:var(--text)">
+            <button class="btn primary" type="submit">Join</button>
+          </form>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="site-footer container">
+      <div class="footer-inner"><p>© 2025 <strong>Nihal Ogwe</strong> — News</p><div class="muted">Built with HTML &amp; integrated CSS</div></div>
+    </footer>
+
+  </main>
+
+  <script>
+    // Simple image lightbox for sidebar images
+    document.querySelectorAll('.gallery-grid img').forEach(img => img.addEventListener('click', () => {
+      const overlay = document.createElement('div');
+      overlay.style.position = 'fixed'; overlay.style.inset = 0; overlay.style.background = 'rgba(0,0,0,.88)'; overlay.style.display = 'grid'; overlay.style.placeItems = 'center'; overlay.style.zIndex = 9999;
+      const large = document.createElement('img'); large.src = img.src; large.style.maxWidth = '92%'; large.style.maxHeight = '92%'; large.style.borderRadius = '12px';
+      overlay.appendChild(large);
+      overlay.addEventListener('click', () => document.body.removeChild(overlay));
+      document.body.appendChild(overlay);
+    }));
+  </script>
+</body>
+</html>
+
